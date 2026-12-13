@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Carrier Trap</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect fill='%230b1c28' width='64' height='64'/><path fill='%23d4a017' d='M8 40h48L40 24 24 36z'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="readout"><span>IAS</span><strong id="hud-ias">140</strong><em>KTS</em></div>
+        <div class="readout"><span>ALT</span><strong id="hud-alt">400</strong><em>FT</em></div>
+        <div class="readout"><span>VSI</span><strong id="hud-vsi">-700</strong><em>FPM</em></div>
+      </div>
+      <div class="hud-center">
+        <div id="aoa" class="aoa">
+          <div class="aoa-hi">˄</div>
+          <div class="aoa-donut" id="aoa-donut">○</div>
+          <div class="aoa-lo">˅</div>
+        </div>
+        <div class="ball-box">
+          <div id="datums"></div>
+          <div id="hud-ball"></div>
+        </div>
+        <div class="cue" id="hud-lineup">LINEUP</div>
+      </div>
+      <div class="hud-right">
+        <div class="readout"><span>HDG</span><strong id="hud-hdg">000</strong></div>
+        <div class="readout"><span>AOA</span><strong id="hud-aoa">8.2</strong></div>
+        <div class="readout"><span>FUEL</span><strong id="hud-fuel">1800</strong></div>
+        <div class="gear-row">
+          <i id="g-gear">GEAR</i>
+          <i id="g-flap">FLAP</i>
+          <i id="g-hook">HOOK</i>
+          <i id="g-brk">BRK</i>
+        </div>
+      </div>
+      <div id="throttle-bar"><div id="throttle-fill"></div></div>
+      <div id="callout"></div>
+      <div id="mission-chip"></div>
+    </div>
+
+    <div id="menu">
+      <div class="menu-card">
+        <p class="eyebrow">OPEN OCEAN • ANGLED DECK</p>
+        <h1>CARRIER TRAP</h1>
+        <p class="tag">Fly the ball. Catch a 3-wire. Don’t eat the ramp.</p>
+        <div class="missions" id="missions"></div>
+        <div class="controls-help">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>W</kbd>/<kbd>S</kbd> or <kbd>Shift</kbd>/<kbd>Ctrl</kbd> throttle</li>
+            <li><kbd>↑</kbd><kbd>↓</kbd> pitch · <kbd>←</kbd><kbd>→</kbd> roll · <kbd>Q</kbd><kbd>E</kbd> rudder</li>
+            <li><kbd>G</kbd> gear · <kbd>H</kbd> hook · <kbd>F</kbd> flaps · <kbd>B</kbd> speedbrake</li>
+            <li><kbd>C</kbd> camera · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</li>
+            <li>Gamepad supported. On phones: stick, throttle, and deck buttons.</li>
+          </ul>
+        </div>
+        <p class="hint">Hook and gear must be down to trap. Fly a 3.5° glideslope. OK 3-wire is the grade.</p>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button data-act="resume">Resume</button>
+        <button data-act="menu">Briefing</button>
+      </div>
+    </div>
+
+    <div id="end" class="overlay hidden">
+      <div class="panel end-panel">
+        <p class="eyebrow" id="end-grade">OK</p>
+        <h2 id="end-title">3-wire</h2>
+        <p id="end-remarks"></p>
+        <ul id="end-break"></ul>
+        <p class="score">Score <strong id="end-score">0</strong></p>
+        <div class="end-actions">
+          <button data-act="retry">Retry</button>
+          <button data-act="next">Next</button>
+          <button data-act="menu">Briefing</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div class="stick"><div class="stick-knob"></div></div>
+      <div class="thr-slider"><div class="thr-fill"></div></div>
+      <div class="touch-btns">
+        <button data-toggle="gear">G</button>
+        <button data-toggle="hook">H</button>
+        <button data-toggle="flaps">F</button>
+        <button data-toggle="brake">B</button>
+        <button data-toggle="cam">C</button>
+      </div>
+    </div>
+
+    <button id="mute-btn" type="button" aria-label="Mute">♪</button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
